@@ -43,7 +43,8 @@
 <img src="Huber1k.gif" loop="infinite" alt="Huber progress 1000 epochs">
 </p>
 
-![](L11k.gif)
+<p><strong>L1 Loss</strong><br>
+<img src="L11k.gif" loop="infinite" alt="L2 progress 1000 epochs"></p>
 
 ![](L21k.gif)
 
