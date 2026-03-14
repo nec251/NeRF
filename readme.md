@@ -38,7 +38,9 @@
 
 Результат обучения на 1000 эпох:
 
-![](Huber1k.gif)
+<h3>Результат обучения на 1000 эпох (L1, L2, Huber):</h3>
+<p><strong>L1 Loss</strong><br>
+<img src="Huber1k.gif" loop="infinite" alt="Huber progress 1000 epochs">
 </p>
 
 ![](L11k.gif)
