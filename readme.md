@@ -39,14 +39,14 @@
 Результат обучения на 1000 эпох:
 
 <h3>Результат обучения на 1000 эпох (L1, L2, Huber):</h3>
-<p><strong>Huber</strong><br>
-<img src="Huber1k.gif" loop="infinite" alt="Huber progress 1000 epochs">
-</p>
+<p><strong>Huber Loss</strong><br>
+<img src="Huber1k.gif" loop="infinite" alt="Huber progress 1000 epochs"></p>
 
 <p><strong>L1 Loss</strong><br>
 <img src="L11k.gif" loop="infinite" alt="L2 progress 1000 epochs"></p>
 
-![](L21k.gif)
+<p><strong>L2 Loss</strong><br>
+<img src="L21k.gif" loop="infinite" alt="Huber progress 1000 epochs"></p>
 
 Результирующий график на 1000 эпох:
 
