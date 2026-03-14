@@ -39,7 +39,7 @@
 Результат обучения на 1000 эпох:
 
 <h3>Результат обучения на 1000 эпох (L1, L2, Huber):</h3>
-<p><strong>L1 Loss</strong><br>
+<p><strong>Huber</strong><br>
 <img src="Huber1k.gif" loop="infinite" alt="Huber progress 1000 epochs">
 </p>
 
