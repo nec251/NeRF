@@ -38,7 +38,7 @@
 
 Результат обучения на 1000 эпох:
 
-![](Huber1k.gif)
+![Huber progress](https://gitlab.com/nec251/nerf/-/blob/master/Huber1k.gif?ref_type=heads)
 
 ![](L11k.gif)
 
