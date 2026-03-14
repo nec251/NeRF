@@ -50,4 +50,4 @@
 
 Результирующий график на 5000 эпох:
 
-![](training_curves_sparse.png)
+![](g5k.png)
