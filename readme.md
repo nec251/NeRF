@@ -30,7 +30,9 @@
 
 Необходимые расширения для запуска программы находятся в файле ```requirements.txt```
 
-```python nerf_test.py``` - Для запуска обучения
+```python nerf_test.py``` - Для запуска обучения с учетом глубины
+
+```python nerf_test_zero_depth``` - Для запуска обучения без учета глубины
 
 [Сравнительные графики результатов обучения L1, L2 и Huber Loss](https://drive.google.com/drive/folders/1_xV5XTu4jJmDX9uexx9fp5NDiwcfmiTA?usp=sharing)
 
