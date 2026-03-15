@@ -24,9 +24,9 @@ SEED = 42
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 print(f"Using device: {DEVICE}")
 
-# Параметры обучения - УВЕЛИЧЕНО ДО 20000 ЭПОХ
-NUM_EPOCHS = 20000           # изменено с 5000 на 20000
-BATCH_SIZE = 1024          # число лучей за шаг
+# Параметры обучения - УСТАНОВЛЕНО 10000 ЭПОХ
+NUM_EPOCHS = 10000           # количество эпох
+BATCH_SIZE = 512          # число лучей за шаг
 LR = 1e-3
 N_SAMPLES = 32             # число точек на луче
 NEAR = 2.0
@@ -36,8 +36,8 @@ FAR = 6.0
 VISUALIZATION_BATCH_SIZE = 50000  # для рендеринга полных depth карт
 
 # Частота сохранения предсказаний для GIF (каждые N эпох)
-# Для 20000 эпох сохраняем каждые 200 эпох (всего 100 кадров)
-SAVE_EVERY = 200            
+# Для 10000 эпох сохраняем каждые 100 эпох (всего 100 кадров)
+SAVE_EVERY = 100            
 
 # Выбираем сцену для обучения
 SCENE_NAME = 'fern_5view'
@@ -252,12 +252,7 @@ def l1_loss(pred, target):
 def l2_loss(pred, target):
     return ((pred - target) ** 2).mean()
 
-def huber_loss(pred, target, delta=1.0):
-    diff = torch.abs(pred - target)
-    quadratic = torch.clamp(diff, max=delta)
-    linear = diff - quadratic
-    loss = 0.5 * quadratic**2 + delta * linear
-    return loss.mean()
+huber_loss = nn.HuberLoss(delta=1.0)
 
 # ----------------------------- Positional Encoding и NeRF -----------------------------
 class PositionalEncoding(nn.Module):
@@ -469,8 +464,15 @@ print(f"Количество эпох: {NUM_EPOCHS}")
 print(f"Сохраняем предсказания каждые {SAVE_EVERY} эпох")
 print(f"Всего будет создано {NUM_EPOCHS // SAVE_EVERY + 1} кадров для GIF")
 
-view_idx = 1  # Обучаем на view с наибольшим количеством точек (2452)
-print(f"\nОбучение на view {view_idx} с разреженными depth...")
+# Автоматически выбираем view с наибольшим количеством точек
+view_depth_counts = {}
+for v in range(NUM_VIEWS):
+    count = len([d for d in sparse_depth_noisy if d['view_idx'] == v])
+    view_depth_counts[v] = count
+    print(f"View {v}: {count} depth точек")
+
+view_idx = max(view_depth_counts, key=view_depth_counts.get)
+print(f"\nОбучение на view {view_idx} с {view_depth_counts[view_idx]} разреженными depth точками...")
 
 print("\nОбучение с L1 loss...")
 model_l1, hist_l1, depth_preds_l1, rgb_preds_l1, rays_o, rays_d, depth_targets, ray_indices = train_nerf_sparse(l1_loss, "L1", view_idx=view_idx)
@@ -479,8 +481,7 @@ print("\nОбучение с L2 loss...")
 model_l2, hist_l2, depth_preds_l2, rgb_preds_l2, _, _, _, _ = train_nerf_sparse(l2_loss, "L2", view_idx=view_idx)
 
 print("\nОбучение с Huber loss (delta=1.0)...")
-huber_fn = lambda p,t: huber_loss(p,t,delta=1.0)
-model_huber, hist_huber, depth_preds_huber, rgb_preds_huber, _, _, _, _ = train_nerf_sparse(huber_fn, "Huber", view_idx=view_idx)
+model_huber, hist_huber, depth_preds_huber, rgb_preds_huber, _, _, _, _ = train_nerf_sparse(huber_loss, "Huber", view_idx=view_idx)
 
 # ----------------------------- Оценка на разреженных depth -----------------------------
 print("\n" + "="*50)
@@ -666,7 +667,8 @@ def create_training_gif_sparse(depth_predictions, rgb_predictions, loss_name, de
 
     for i, (depth_pred, rgb_pred) in enumerate(zip(depth_predictions, rgb_predictions)):
         epoch_num = i * SAVE_EVERY
-        fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+        # ИЗМЕНЕНО: размер фигуры уменьшен вдвое (было 18,5)
+        fig, axes = plt.subplots(1, 3, figsize=(9, 2.5))
         
         depth_pred_np = depth_pred.reshape(img_h, img_w).numpy()
         rgb_pred_np = rgb_pred.reshape(img_h, img_w, 3).numpy()
@@ -686,7 +688,7 @@ def create_training_gif_sparse(depth_predictions, rgb_predictions, loss_name, de
         axes[1].axis('off')
         plt.colorbar(im1, ax=axes[1], fraction=0.046)
 
-        # Правое: предсказанная RGB-карта
+        # Правое: предсказанная RGB-карта (ИСПРАВЛЕНО)
         axes[2].imshow(rgb_pred_np)
         axes[2].set_title(f'{loss_name} - Predicted RGB')
         axes[2].axis('off')
