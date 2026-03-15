@@ -34,7 +34,7 @@
 
 ```python nerf_test_zero_depth``` - Для запуска обучения без учета глубины
 
-[Сравнительные графики результатов обучения L1, L2 и Huber Loss](https://drive.google.com/drive/folders/1_xV5XTu4jJmDX9uexx9fp5NDiwcfmiTA?usp=sharing)
+[Результаты обучения L1, L2 и Huber Loss с gif-ихображениями](https://drive.google.com/drive/folders/1_xV5XTu4jJmDX9uexx9fp5NDiwcfmiTA?usp=sharing)
 
 # Исходное изображение:
 
