@@ -34,32 +34,32 @@
 
 [Сравнительные графики результатов обучения L1, L2 и Huber Loss](https://drive.google.com/drive/folders/1_xV5XTu4jJmDX9uexx9fp5NDiwcfmiTA?usp=sharing)
 
+# Исходное изображение:
+
+![](исходник.png)
+
 # Результаты обучения:
 
-Результат обучения на 1000 эпох:
+Результат обучения с использованием глубины:
 
-<h3>Результат обучения на 1000 эпох (L1, L2, Huber):</h3>
-<p><strong>Huber Loss</strong><br>
-<img src="Huber1k.gif" loop="infinite" alt="Huber progress 1000 epochs"></p>
+[](H.gif)
 
-<p><strong>L1 Loss</strong><br>
-<img src="L11k.gif" loop="infinite" alt="L2 progress 1000 epochs"></p>
+[](L1.gif)
 
-<p><strong>L2 Loss</strong><br>
-<img src="L21k.gif" loop="infinite" alt="Huber progress 1000 epochs"></p>
+[](L2.gif)
 
-Результирующий график на 1000 эпох:
+Результирующий график:
 
-![](g1.png)
+![](graph.png)
 
-Результат обучения на 5000 эпох:
+Результат обучения без использования глубины:
 
-![](training_progress_Huber_sparse.gif)
+[](Hnod.gif)
 
-![](training_progress_L1_sparse.gif)
+[](L1nod.gif)
 
-![](training_progress_L2_sparse.gif)
+[](L2nod.gif)
 
-Результирующий график на 5000 эпох:
+Результирующий график:
 
-![](g5k.png)
+![](graph_nod.png)
